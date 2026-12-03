@@ -1,0 +1,139 @@
+/*
+ * Theme template for Tailwind CSS 4. Paste after `@import "tailwindcss";`
+ * and replace every value marked TODO with the project's brand values
+ * (pick them with scripts/contrast.py). Delete what the project does not use.
+ */
+
+@theme {
+    /* ---- Type scale: 8 roles, one style each. Use only text-display … text-caption. ---- */
+    /* Hero h1: 32 → 48 px */
+    --text-display: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.02em;
+    --text-display--font-weight: 800;
+    /* Page h1, big figures: 28 → 36 px */
+    --text-h1: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+    --text-h1--line-height: 1.15;
+    --text-h1--letter-spacing: -0.01em;
+    --text-h1--font-weight: 800;
+    /* Section title: 24 → 30 px */
+    --text-h2: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+    --text-h2--line-height: 1.2;
+    --text-h2--font-weight: 700;
+    /* Row or card title: 18 → 20 px */
+    --text-h3: clamp(1.125rem, 1.03rem + 0.4vw, 1.25rem);
+    --text-h3--line-height: 1.3;
+    --text-h3--font-weight: 700;
+    /* Intro and callouts: 16 → 18 px */
+    --text-lead: clamp(1rem, 0.93rem + 0.3vw, 1.125rem);
+    --text-lead--line-height: 1.6;
+    /* Reading text: 16 px */
+    --text-body: 1rem;
+    --text-body--line-height: 1.6;
+    /* Cards, buttons, chips: 14 px */
+    --text-small: 0.875rem;
+    --text-small--line-height: 1.5;
+    /* Labels, codes, legal: 12 px */
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.4;
+
+    /* ---- Font ---- */
+    --font-sans: "TODO Family", system-ui, sans-serif;
+
+    /* ---- Brand colors (from the logo or the product, never the default palette) ---- */
+    /* Identity: hero, header, primary buttons. Note its contrast with white. */
+    --color-primary: #TODO;
+    --color-primary-dark: #TODO; /* hover, dark bands */
+    --color-primary-light: #TODO; /* soft panels */
+    /* Accent 1. If it fails as text on light backgrounds, add an -ink (contrast.py --fix). */
+    --color-accent: #TODO;
+    --color-accent-light: #TODO;
+    --color-accent-ink: #TODO; /* text and borders in the accent hue */
+    --color-on-accent: #TODO; /* text on an accent fill (contrast.py --ink) */
+    /* Neutrals tinted toward the primary instead of default slate/gray */
+    --color-ink: #TODO; /* main text */
+    --color-muted: #TODO; /* secondary text, still ≥ 4.5:1 on surface */
+    --color-surface: #TODO; /* page background */
+    --color-line: #TODO; /* borders, dividers */
+
+    /* ---- Radii by role: rounded-control, rounded-card, rounded-pill ---- */
+    --radius-control: 0.5rem;
+    --radius-card: 0.75rem;
+    --radius-pill: 9999px;
+}
+
+/*
+ * Optional theme selector (dark/light/system). Components use the semantic
+ * tokens above (bg-surface, text-ink, text-muted...), never white/black, so
+ * a theme only redefines tokens. Keep the default theme in @theme and the
+ * other one here; check every pair in both with contrast.py.
+ *
+ * In <head>, before any CSS paints (avoids a flash of the wrong theme):
+ *   <script is:inline>
+ *     try {
+ *       const t = localStorage.getItem("theme") || "system";
+ *       const dark = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+ *       document.documentElement.dataset.theme = dark ? "dark" : "light";
+ *     } catch { document.documentElement.dataset.theme = "dark"; }
+ *   </script>
+ * The selector button writes localStorage.theme, sets data-theme and updates
+ * <meta name="theme-color">.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+[data-theme="light"] {
+    /* TODO: the non-default theme's values for every semantic token */
+    --color-surface: #TODO;
+    --color-ink: #TODO;
+    --color-muted: #TODO;
+    --color-line: #TODO;
+    --color-primary: #TODO;
+    --color-accent-ink: #TODO;
+}
+
+@layer base {
+    /* Plain elements already take their role; a text-* class overrides it. */
+    body {
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        color: var(--color-ink);
+        background-color: var(--color-surface);
+    }
+    h1 {
+        font-size: var(--text-h1);
+        line-height: var(--text-h1--line-height);
+        letter-spacing: var(--text-h1--letter-spacing);
+        font-weight: var(--text-h1--font-weight);
+    }
+    h2 {
+        font-size: var(--text-h2);
+        line-height: var(--text-h2--line-height);
+        font-weight: var(--text-h2--font-weight);
+    }
+    h3 {
+        font-size: var(--text-h3);
+        line-height: var(--text-h3--line-height);
+        font-weight: var(--text-h3--font-weight);
+    }
+
+    /* Rapid taps never zoom the page on iPhone (pinch zoom still works). */
+    button,
+    [role="button"],
+    a,
+    label,
+    summary {
+        touch-action: manipulation;
+    }
+
+    /* People who turn motion off get none. */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

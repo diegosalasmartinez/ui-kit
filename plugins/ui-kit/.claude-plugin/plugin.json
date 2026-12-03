@@ -1,0 +1,9 @@
+{
+    "name": "ui-kit",
+    "version": "0.1.0",
+    "description": "Diego's UI rules and tools, distilled from the juegayaprende redesign: principles (type scale, brand color and contrast, layout, interface copy, phone app UX, the 18 AI-template tells), a screenshot + measurement review, design-system setup with Tailwind 4/3 templates, and a redesign workflow.",
+    "author": {
+        "name": "Diego Salas"
+    },
+    "keywords": ["ui", "design", "tailwind", "astro", "review", "accessibility"]
+}

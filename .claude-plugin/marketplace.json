@@ -1,0 +1,14 @@
+{
+    "name": "diego-ui-kit",
+    "description": "Diego's UI rules and tools for Astro/Tailwind projects.",
+    "owner": {
+        "name": "Diego Salas"
+    },
+    "plugins": [
+        {
+            "name": "ui-kit",
+            "source": "./plugins/ui-kit",
+            "description": "UI principles, review, design-system setup and redesign workflow for Astro/Tailwind projects."
+        }
+    ]
+}
